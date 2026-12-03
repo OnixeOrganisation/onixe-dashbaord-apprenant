@@ -1,5 +1,8 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
+
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -7,8 +10,12 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { APP_CONFIG } from "@/config/app-config";
 import { rootUser } from "@/data/users";
 import { sidebarItems } from "@/navigation/sidebar/sidebar-items";
 import { usePreferencesStore } from "@/stores/preferences/preferences-provider";
@@ -53,7 +60,24 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       onMouseEnter={handleMouseEnter}
       onClickCapture={handleClickCapture}
     >
-      <SidebarHeader className="border-b border-sidebar-border/50 p-0">
+      <SidebarHeader className="border-sidebar-border/50 border-b p-0">
+        <SidebarMenu className="px-2 pt-2">
+          <SidebarMenuItem>
+            <SidebarMenuButton size="lg" asChild>
+              <Link prefetch={false} href="/dashboard/accueil" className="flex items-center gap-3 px-1">
+                <Image
+                  src="/images/logo-court.png"
+                  alt="Onixe Logo"
+                  width={32}
+                  height={32}
+                  className="size-8 shrink-0 object-contain"
+                  priority
+                />
+                <span className="font-bold text-foreground text-lg tracking-tight">{APP_CONFIG.name}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
         <SchoolSwitcher />
       </SidebarHeader>
       <SidebarContent>

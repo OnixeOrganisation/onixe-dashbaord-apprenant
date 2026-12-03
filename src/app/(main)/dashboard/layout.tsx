@@ -12,9 +12,11 @@ import { users } from "@/data/users";
 import { getPreference } from "@/server/server-actions";
 
 import { AccountSwitcher } from "./_components/header/account-switcher";
+import { LanguageSwitcher } from "./_components/header/language-switcher";
 import { LayoutControls } from "./_components/header/layout-controls";
 import { SearchDialog } from "./_components/header/search-dialog";
 import { ThemeSwitcher } from "./_components/header/theme-switcher";
+import { OnboardingDialog } from "./_components/onboarding-dialog";
 
 export default async function Layout({ children }: Readonly<{ children: ReactNode }>) {
   const cookieStore = await cookies();
@@ -60,6 +62,7 @@ export default async function Layout({ children }: Readonly<{ children: ReactNod
               <SearchDialog />
             </div>
             <div className="flex items-center gap-2">
+              <LanguageSwitcher />
               <LayoutControls />
               <ThemeSwitcher />
               <AccountSwitcher users={users} />
@@ -69,6 +72,7 @@ export default async function Layout({ children }: Readonly<{ children: ReactNod
         <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden p-4 has-data-[content-padding=false]:p-0 md:p-6 md:has-data-[content-padding=false]:p-0">
           <ApprenantGuard>{children}</ApprenantGuard>
         </div>
+        <OnboardingDialog />
       </SidebarInset>
     </SidebarProvider>
   );
