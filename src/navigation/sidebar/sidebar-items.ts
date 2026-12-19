@@ -66,7 +66,7 @@ export const sidebarItems: NavGroup[] = [
       },
       {
         id: "parcours",
-        title: "Parcours (Learning by Doing)",
+        title: "Parcours (Modules & Leçons)",
         icon: BookOpen,
         subItems: [
           {
@@ -103,7 +103,7 @@ export const sidebarItems: NavGroup[] = [
       },
       {
         id: "projets",
-        title: "Projets Complets",
+        title: "Projets & Sous-projets",
         url: "/dashboard/projets",
         icon: Briefcase,
       },

@@ -107,7 +107,7 @@ export function OnboardingDialog() {
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent className="max-w-3xl gap-0 overflow-hidden border-border/80 p-0 shadow-2xl">
+      <DialogContent className="w-[calc(100vw-2rem)] sm:max-w-3xl gap-0 overflow-hidden border-border/80 p-0 shadow-2xl">
         <div className="relative border-b bg-muted/40 p-6">
           <div className="mb-3 flex items-center justify-between">
             <Badge
@@ -182,7 +182,7 @@ export function OnboardingDialog() {
             </button>
           </div>
 
-          <div className="flex min-h-[290px] flex-1 flex-col justify-between p-6">
+          <div className="flex min-h-[290px] min-w-0 flex-1 flex-col justify-between p-6">
             {step === 1 && (
               <div className="space-y-4">
                 <p className="text-muted-foreground text-sm">{copy.langPrompt}</p>

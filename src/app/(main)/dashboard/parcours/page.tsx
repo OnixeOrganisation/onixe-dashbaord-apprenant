@@ -1,25 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import {
-  ArrowRight,
-  BookOpen,
-  Calendar,
-  CheckCircle2,
-  Clock,
-  GraduationCap,
-  Sparkles,
-  User,
-} from "lucide-react";
+
+import { ArrowRight, BookOpen, Calendar, CheckCircle2, Clock, GraduationCap, Sparkles, User } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { useTranslation } from "@/lib/i18n/i18n-context";
 import { useAcademicStore } from "@/stores/academic/academic-store";
 
 export default function PageParcours() {
+  const { t } = useTranslation();
   const getActiveCohorte = useAcademicStore((s) => s.getActiveCohorte);
   const getActiveEtablissement = useAcademicStore((s) => s.getActiveEtablissement);
 
@@ -34,21 +28,21 @@ export default function PageParcours() {
       <div className="flex flex-col gap-2 border-b border-border/50 pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">
-              Parcours d'Apprentissage (Learning by Doing)
-            </h1>
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">{t("parcours.title")}</h1>
             <Badge variant="outline" className="border-primary/30 bg-primary/5 text-primary text-xs">
               {activeCohorte.name}
             </Badge>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
-            L'ensemble des cours programmés pour votre cohorte au sein de <strong>{activeEtab.name}</strong>.
+            {t("parcours.subtitle")} (<strong>{activeEtab.name}</strong>)
           </p>
         </div>
 
         <div className="flex items-center gap-2 rounded-lg border border-border/50 bg-muted/30 px-3 py-1.5 text-xs text-muted-foreground">
           <Sparkles className="size-3.5 text-primary" />
-          <span>Progression Cohorte : <strong className="text-foreground">{activeCohorte.progressionGlobale}%</strong></span>
+          <span>
+            Progression Cohorte : <strong className="text-foreground">{activeCohorte.progressionGlobale}%</strong>
+          </span>
         </div>
       </div>
 
@@ -78,25 +72,17 @@ export default function PageParcours() {
                 </Badge>
               </div>
 
-              <CardTitle className="mt-2 text-base font-bold text-foreground line-clamp-1">
-                {cours.title}
-              </CardTitle>
+              <CardTitle className="mt-2 text-base font-bold text-foreground line-clamp-1">{cours.title}</CardTitle>
 
               {/* Enseignant référent */}
               <div className="mt-2 flex items-center gap-2 rounded-lg border border-border/40 bg-muted/20 p-2">
                 <Avatar className="size-7">
                   <AvatarImage src={cours.enseignant.avatar} />
-                  <AvatarFallback className="text-[10px]">
-                    {cours.enseignant.name.slice(0, 2)}
-                  </AvatarFallback>
+                  <AvatarFallback className="text-[10px]">{cours.enseignant.name.slice(0, 2)}</AvatarFallback>
                 </Avatar>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs font-semibold text-foreground">
-                    {cours.enseignant.name}
-                  </p>
-                  <p className="truncate text-[10px] text-muted-foreground">
-                    {cours.enseignant.role}
-                  </p>
+                  <p className="truncate text-xs font-semibold text-foreground">{cours.enseignant.name}</p>
+                  <p className="truncate text-[10px] text-muted-foreground">{cours.enseignant.role}</p>
                 </div>
               </div>
             </CardHeader>

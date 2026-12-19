@@ -2,11 +2,15 @@
 
 import * as React from "react";
 
-export type AppLanguage = "fr" | "en";
+import { type AppLanguage, translateNavLabel, translations } from "./translations";
+
+export type { AppLanguage };
 
 interface I18nContextType {
   locale: AppLanguage;
   setLocale: (lang: AppLanguage) => void;
+  t: (path: string, fallback?: string) => string;
+  tNav: (label: string) => string;
 }
 
 const I18nContext = React.createContext<I18nContextType | null>(null);
@@ -42,7 +46,32 @@ export function I18nProvider({ children }: { readonly children: React.ReactNode 
     }
   }, []);
 
-  const value = React.useMemo(() => ({ locale, setLocale }), [locale, setLocale]);
+  const t = React.useCallback(
+    (path: string, fallback?: string): string => {
+      const keys = path.split(".");
+      let current: Record<string, unknown> | string = translations[locale];
+
+      for (const key of keys) {
+        if (current && typeof current === "object" && key in current) {
+          current = (current as Record<string, unknown>)[key] as Record<string, unknown> | string;
+        } else {
+          return fallback ?? path;
+        }
+      }
+
+      return typeof current === "string" ? current : (fallback ?? path);
+    },
+    [locale],
+  );
+
+  const tNav = React.useCallback(
+    (label: string): string => {
+      return translateNavLabel(label, locale);
+    },
+    [locale],
+  );
+
+  const value = React.useMemo(() => ({ locale, setLocale, t, tNav }), [locale, setLocale, t, tNav]);
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
@@ -50,7 +79,14 @@ export function I18nProvider({ children }: { readonly children: React.ReactNode 
 export function useTranslation(): I18nContextType {
   const ctx = React.useContext(I18nContext);
   if (!ctx) {
-    throw new Error("useTranslation must be used within an I18nProvider");
+    return {
+      locale: "fr",
+      setLocale: () => {
+        // No-op outside I18nProvider.
+      },
+      t: (path: string, fallback?: string) => fallback ?? path,
+      tNav: (label: string) => translateNavLabel(label, "fr"),
+    };
   }
   return ctx;
 }
