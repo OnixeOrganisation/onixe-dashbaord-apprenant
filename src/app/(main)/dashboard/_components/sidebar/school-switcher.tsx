@@ -1,7 +1,9 @@
 "use client";
 
 import * as React from "react";
+
 import Image from "next/image";
+
 import { Check, ChevronsUpDown, GraduationCap, School, Sparkles } from "lucide-react";
 
 import {
@@ -12,19 +14,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  useSidebar,
-} from "@/components/ui/sidebar";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/components/ui/sidebar";
 import { useAcademicStore } from "@/stores/academic/academic-store";
 
 export function SchoolSwitcher() {
@@ -56,11 +47,7 @@ export function SchoolSwitcher() {
                 {/* Dynamic School Logo */}
                 <div className="relative flex aspect-square size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-primary/10 text-primary ring-1 ring-border/50">
                   {activeEtab.logo ? (
-                    <img
-                      src={activeEtab.logo}
-                      alt={activeEtab.name}
-                      className="size-full object-cover"
-                    />
+                    <img src={activeEtab.logo} alt={activeEtab.name} className="size-full object-cover" />
                   ) : (
                     <School className="size-5" />
                   )}
@@ -95,19 +82,15 @@ export function SchoolSwitcher() {
                   className="gap-2 p-2 cursor-pointer"
                 >
                   <div className="flex size-7 items-center justify-center overflow-hidden rounded-md border bg-muted">
-                    <img
-                      src={etab.logo}
-                      alt={etab.name}
-                      className="size-full object-cover"
-                    />
+                    <img src={etab.logo} alt={etab.name} className="size-full object-cover" />
                   </div>
                   <div className="flex-1 truncate">
                     <p className="font-medium text-xs text-foreground truncate">{etab.name}</p>
-                    <p className="text-[10px] text-muted-foreground">{etab.city} • Code: {etab.code}</p>
+                    <p className="text-[10px] text-muted-foreground">
+                      {etab.city} • Code: {etab.code}
+                    </p>
                   </div>
-                  {etab.id === activeEtablissementId && (
-                    <Check className="size-4 text-primary shrink-0" />
-                  )}
+                  {etab.id === activeEtablissementId && <Check className="size-4 text-primary shrink-0" />}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
@@ -117,9 +100,9 @@ export function SchoolSwitcher() {
 
       {/* Cohort Selector with Dropdown */}
       <div className="px-1 group-data-[collapsible=icon]:hidden">
-        <label className="mb-1 block text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+        <span className="mb-1 block text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
           Cohorte active
-        </label>
+        </span>
         <Select value={activeCohorteId} onValueChange={(val) => switchCohorte(val)}>
           <SelectTrigger className="h-8 w-full border-border/50 bg-background/60 text-xs shadow-none hover:bg-background">
             <div className="flex items-center gap-1.5 truncate">

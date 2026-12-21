@@ -72,9 +72,7 @@ export function ClassroomSidebar({
               {activeCohorte.name}
             </Badge>
           </div>
-          <CardTitle className="text-sm font-semibold text-foreground line-clamp-1">
-            {courseTitle}
-          </CardTitle>
+          <CardTitle className="text-sm font-semibold text-foreground line-clamp-1">{courseTitle}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
           <div className="flex justify-between text-xs text-muted-foreground">
@@ -83,7 +81,8 @@ export function ClassroomSidebar({
           </div>
           <Progress value={60} className="h-1.5" />
           <p className="text-[11px] text-muted-foreground pt-1">
-            Progression globale de la cohorte : <strong className="text-foreground">{activeCohorte.progressionGlobale}%</strong>
+            Progression globale de la cohorte :{" "}
+            <strong className="text-foreground">{activeCohorte.progressionGlobale}%</strong>
           </p>
         </CardContent>
       </Card>
@@ -95,9 +94,7 @@ export function ClassroomSidebar({
             <Video className="size-4" />
             <span>Séance en Visioconférence</span>
           </div>
-          <p className="text-xs text-foreground font-medium">
-            Atelier Live & Résolution des blocages
-          </p>
+          <p className="text-xs text-foreground font-medium">Atelier Live & Résolution des blocages</p>
           <div className="flex items-center justify-between text-[11px] text-muted-foreground">
             <span className="flex items-center gap-1">
               <Clock className="size-3 text-primary" /> Jeudi à 16h00 (GMT)
@@ -119,6 +116,7 @@ export function ClassroomSidebar({
         <CardContent className="p-2 space-y-1">
           {chapters.map((chap) => (
             <button
+              type="button"
               key={chap.id}
               onClick={() => onSelectLesson(chap.id)}
               className={`w-full text-left rounded-lg p-2.5 transition-all text-xs flex items-start gap-2.5 ${
@@ -130,24 +128,16 @@ export function ClassroomSidebar({
               <div className="mt-0.5 shrink-0">
                 {chap.isCompleted ? (
                   <CheckCircle2
-                    className={`size-4 ${
-                      chap.isCurrent ? "text-primary-foreground" : "text-emerald-500"
-                    }`}
+                    className={`size-4 ${chap.isCurrent ? "text-primary-foreground" : "text-emerald-500"}`}
                   />
                 ) : (
-                  <Play
-                    className={`size-4 ${
-                      chap.isCurrent ? "text-primary-foreground" : "text-muted-foreground"
-                    }`}
-                  />
+                  <Play className={`size-4 ${chap.isCurrent ? "text-primary-foreground" : "text-muted-foreground"}`} />
                 )}
               </div>
               <div className="flex-1 min-w-0">
                 <p className="truncate text-xs">{chap.title}</p>
                 <span
-                  className={`text-[10px] ${
-                    chap.isCurrent ? "text-primary-foreground/80" : "text-muted-foreground"
-                  }`}
+                  className={`text-[10px] ${chap.isCurrent ? "text-primary-foreground/80" : "text-muted-foreground"}`}
                 >
                   Durée : {chap.duration}
                 </span>

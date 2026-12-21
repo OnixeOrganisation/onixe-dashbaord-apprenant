@@ -1,12 +1,15 @@
 "use client";
 
 import * as React from "react";
+
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowLeft, BookOpen, GraduationCap, School } from "lucide-react";
+
+import { ArrowLeft, BookOpen, GraduationCap, PanelRightOpen, School } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useSidebar } from "@/components/ui/sidebar";
 import { useAcademicStore } from "@/stores/academic/academic-store";
 
@@ -26,17 +29,19 @@ export default function PageSuivreCours() {
   const activeCohorte = getActiveCohorte();
   const activeEtab = getActiveEtablissement();
 
-  // Fermeture automatique de la sidebar à l'ouverture de la salle de cours (uniquement au montage)
-  const hasAutoClosedRef = React.useRef(false);
+  // Fermeture automatique de la sidebar à l'ouverture de la salle de cours, restaurée au démontage
+  const previousOpenRef = React.useRef(open);
+  const setOpenRef = React.useRef(setOpen);
+  setOpenRef.current = setOpen;
   React.useEffect(() => {
-    if (!hasAutoClosedRef.current) {
-      hasAutoClosedRef.current = true;
-      setOpen(false);
-    }
-  }, [setOpen]);
+    const wasOpen = previousOpenRef.current;
+    setOpenRef.current(false);
+    return () => {
+      setOpenRef.current(wasOpen);
+    };
+  }, []);
 
-  const currentCourse =
-    activeCohorte?.cours?.find((c) => c.id === moduleId) ||
+  const currentCourse = activeCohorte?.cours?.find((c) => c.id === moduleId) ||
     activeCohorte?.cours?.[0] || {
       id: "algo",
       title: "Algorithmique & Structures de Données",
@@ -75,16 +80,17 @@ export default function PageSuivreCours() {
           </Button>
 
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-              {currentCourse.title}
-            </h1>
+            <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">{currentCourse.title}</h1>
             <Badge variant="outline" className="font-mono text-xs">
               {currentCourse.code}
             </Badge>
           </div>
 
           <p className="text-xs text-muted-foreground flex items-center gap-2">
-            <span>Enseignant : <strong className="text-foreground">{currentCourse.enseignant.name}</strong> ({currentCourse.enseignant.role})</span>
+            <span>
+              Enseignant : <strong className="text-foreground">{currentCourse.enseignant.name}</strong> (
+              {currentCourse.enseignant.role})
+            </span>
             <span>•</span>
             <span>{activeEtab.name}</span>
           </p>
@@ -111,12 +117,26 @@ export default function PageSuivreCours() {
           />
         </div>
 
-        {/* Right: Barre verticale avec panneau flottant superposé */}
+        {/* Right: Barre verticale desktop */}
         <div className="sticky top-20 shrink-0 hidden md:block">
-          <VerticalActionBar
-            lessonTitle={currentLessonTitle}
-            instructorName={currentCourse.enseignant.name}
-          />
+          <VerticalActionBar lessonTitle={currentLessonTitle} instructorName={currentCourse.enseignant.name} />
+        </div>
+
+        {/* Mobile: Bouton flottant ouvrant la barre d'actions dans un tiroir */}
+        <div className="fixed right-4 bottom-4 z-40 md:hidden">
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button size="icon" className="size-11 rounded-full shadow-lg" aria-label="Ouvrir les outils du cours">
+                <PanelRightOpen className="size-5" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-auto max-w-[90vw] p-4">
+              <SheetHeader className="pb-3">
+                <SheetTitle className="text-sm">Outils du cours</SheetTitle>
+              </SheetHeader>
+              <VerticalActionBar lessonTitle={currentLessonTitle} instructorName={currentCourse.enseignant.name} />
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, CheckCircle2, MessageSquare, Sparkles } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ClipboardCheck, MessageSquare } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -59,18 +59,16 @@ export function AnnotationsIaFormateur({ evalId }: { evalId: string }) {
         </CardContent>
       </Card>
 
-      {/* AI Pre-Analysis Annotations */}
+      {/* Automated Pedagogical Analysis */}
       <Card className="border-primary/30 bg-primary/5 shadow-xs">
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-primary" />
-              <CardTitle className="font-semibold text-base text-foreground">
-                Analyse & Annotations Automatisées (Onixe AI Guard)
-              </CardTitle>
+              <ClipboardCheck className="h-5 w-5 text-primary" />
+              <CardTitle className="font-semibold text-base text-foreground">Analyse pédagogique automatisée</CardTitle>
             </div>
             <Badge variant="outline" className="border-primary/30 font-mono text-[10px] text-primary">
-              Pre-correction IA
+              Télémétrie d&apos;évaluation
             </Badge>
           </div>
           <CardDescription className="text-muted-foreground text-xs">

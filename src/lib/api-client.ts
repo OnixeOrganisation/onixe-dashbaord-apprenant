@@ -11,9 +11,6 @@ const getBaseUrl = (): string => {
   return "http://localhost:3007";
 };
 
-const DEFAULT_TENANT_ID = process.env.NEXT_PUBLIC_DEFAULT_TENANT_ID || "tenant_inphb";
-const DEFAULT_STUDENT_ID = process.env.NEXT_PUBLIC_DEFAULT_STUDENT_ID || "stu-001";
-
 export interface ApiResponse<T> {
   statusCode: number;
   message?: string;
@@ -33,26 +30,27 @@ export class ApiError extends Error {
 export async function apiClient<T>(
   endpoint: string,
   options: RequestInit = {},
-  tenantId: string = DEFAULT_TENANT_ID,
-  userId: string = DEFAULT_STUDENT_ID,
+  tenantId?: string,
+  userId?: string,
 ): Promise<ApiResponse<T>> {
   const baseUrl = getBaseUrl();
   const url = `${baseUrl}/${endpoint.replace(/^\//, "")}`;
 
   const headers = new Headers(options.headers || {});
-  if (!headers.has("Content-Type")) {
+  if (!headers.has("Content-Type") && !(options.body instanceof FormData)) {
     headers.set("Content-Type", "application/json");
   }
-  if (!headers.has("X-Tenant-ID")) {
+  if (tenantId && !headers.has("X-Tenant-ID")) {
     headers.set("X-Tenant-ID", tenantId);
   }
-  if (!headers.has("X-User-ID")) {
+  if (userId && !headers.has("X-User-ID")) {
     headers.set("X-User-ID", userId);
   }
 
   const response = await fetch(url, {
     ...options,
     headers,
+    credentials: "include",
   });
 
   if (!response.ok) {

@@ -1,7 +1,9 @@
 "use client";
 
 import * as React from "react";
+
 import Link from "next/link";
+
 import {
   Briefcase,
   Calendar,
@@ -42,9 +44,9 @@ export default function PageProjetsComplets() {
   const activeCohorte = getActiveCohorte();
   const activeEtab = getActiveEtablissement();
 
-  const [projectLink, setProjectLink] = React.useState("https://drive.google.com/drive/folders/onixe-projet-complet");
-  const [fileName, setFileName] = React.useState<string | null>("dossier-livrable-jalon2.zip");
-  const [notes, setNotes] = React.useState("Livrables du jalon 2 complets avec les spécifications et les maquettes.");
+  const [projectLink, setProjectLink] = React.useState("");
+  const [fileName, setFileName] = React.useState<string | null>(null);
+  const [notes, setNotes] = React.useState("");
   const [openModal, setOpenModal] = React.useState(false);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -65,15 +67,14 @@ export default function PageProjetsComplets() {
       <div className="flex flex-col gap-2 border-b border-border/50 pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">
-              Gestion des Projets Complets
-            </h1>
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">Gestion des Projets Complets</h1>
             <Badge className="bg-purple-500/10 text-purple-600 dark:text-purple-400 border-0 text-xs">
               Projets de Synthèse
             </Badge>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
-            Espace dédié aux projets transversaux et au projet fil rouge de votre cohorte <strong>{activeCohorte.name}</strong>.
+            Espace dédié aux projets transversaux et au projet fil rouge de votre cohorte{" "}
+            <strong>{activeCohorte.name}</strong>.
           </p>
         </div>
 
@@ -95,10 +96,11 @@ export default function PageProjetsComplets() {
             <form onSubmit={handleSaveLivrable} className="space-y-3.5 py-2 text-xs">
               {/* Champ 1 : Lien du projet */}
               <div className="space-y-1">
-                <label className="font-semibold text-foreground flex items-center gap-1.5">
+                <label htmlFor="project-link" className="font-semibold text-foreground flex items-center gap-1.5">
                   <Link2 className="size-3.5 text-primary" /> Lien du projet
                 </label>
                 <Input
+                  id="project-link"
                   value={projectLink}
                   onChange={(e) => setProjectLink(e.target.value)}
                   placeholder="URL externe : Google Drive, Figma, GitHub, Vercel, Behance..."
@@ -112,10 +114,11 @@ export default function PageProjetsComplets() {
 
               {/* Champ 2 : Fichier à remettre */}
               <div className="space-y-1">
-                <label className="font-semibold text-foreground flex items-center gap-1.5">
+                <label htmlFor="project-file" className="font-semibold text-foreground flex items-center gap-1.5">
                   <FolderArchive className="size-3.5 text-primary" /> Fichier à remettre
                 </label>
                 <Input
+                  id="project-file"
                   type="file"
                   onChange={handleFileChange}
                   className="h-8 text-xs cursor-pointer"
@@ -132,8 +135,11 @@ export default function PageProjetsComplets() {
 
               {/* Champ 3 : Remarques */}
               <div className="space-y-1">
-                <label className="font-semibold text-foreground">Remarques ou précisions pour l'évaluation</label>
+                <label htmlFor="project-notes" className="font-semibold text-foreground">
+                  Remarques ou précisions pour l'évaluation
+                </label>
                 <Textarea
+                  id="project-notes"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Indiquez ici les détails utiles pour le correcteur..."
@@ -159,9 +165,7 @@ export default function PageProjetsComplets() {
         <CardHeader className="border-b pb-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2">
-              <Badge className="bg-primary text-primary-foreground text-[10px]">
-                Projet Fil Rouge
-              </Badge>
+              <Badge className="bg-primary text-primary-foreground text-[10px]">Projet Fil Rouge</Badge>
               <Badge variant="outline" className="text-[10px]">
                 Jalon 2 / 4 validé
               </Badge>
@@ -176,7 +180,8 @@ export default function PageProjetsComplets() {
             Conception & Déploiement d'une Solution Pluridisciplinaire Multi-Campus
           </CardTitle>
           <CardDescription className="text-xs leading-relaxed text-muted-foreground">
-            Projet complet transversal intégrant la modélisation fonctionnelle, les maquettes UI/UX, l'architecture des données et la restitution finale.
+            Projet complet transversal intégrant la modélisation fonctionnelle, les maquettes UI/UX, l'architecture des
+            données et la restitution finale.
           </CardDescription>
         </CardHeader>
 
@@ -238,15 +243,24 @@ export default function PageProjetsComplets() {
                 <FileCheck2 className="size-4 text-primary" /> Livrables Actifs
               </h4>
               <div className="space-y-2 text-xs">
-                <div className="flex items-center justify-between rounded-lg border border-border/60 bg-background p-2.5">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <Link2 className="size-3.5 text-primary shrink-0" />
-                    <span className="truncate font-mono text-[11px] text-foreground">{projectLink}</span>
+                {projectLink ? (
+                  <div className="flex items-center justify-between rounded-lg border border-border/60 bg-background p-2.5">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <Link2 className="size-3.5 text-primary shrink-0" />
+                      <span className="truncate font-mono text-[11px] text-foreground">{projectLink}</span>
+                    </div>
+                    <a
+                      href={projectLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-primary hover:underline ml-2 shrink-0"
+                    >
+                      <ExternalLink className="size-3.5" />
+                    </a>
                   </div>
-                  <a href={projectLink} target="_blank" rel="noreferrer" className="text-primary hover:underline ml-2 shrink-0">
-                    <ExternalLink className="size-3.5" />
-                  </a>
-                </div>
+                ) : (
+                  <p className="text-[11px] text-muted-foreground">Aucun lien externe déposé pour le moment.</p>
+                )}
 
                 {fileName && (
                   <div className="flex items-center justify-between rounded-lg border border-border/60 bg-background p-2.5">
@@ -254,7 +268,9 @@ export default function PageProjetsComplets() {
                       <FolderArchive className="size-3.5 text-emerald-600 shrink-0" />
                       <span className="truncate font-mono text-[11px] text-foreground">{fileName}</span>
                     </div>
-                    <Badge variant="outline" className="text-[10px] text-emerald-600">Déposé</Badge>
+                    <Badge variant="outline" className="text-[10px] text-emerald-600">
+                      Déposé
+                    </Badge>
                   </div>
                 )}
               </div>
@@ -277,7 +293,9 @@ export default function PageProjetsComplets() {
                       <span className="text-[10px] text-muted-foreground">Responsable Lead Projet</span>
                     </div>
                   </div>
-                  <Badge variant="outline" className="text-[10px]">Membre 1</Badge>
+                  <Badge variant="outline" className="text-[10px]">
+                    Membre 1
+                  </Badge>
                 </div>
 
                 <div className="flex items-center justify-between rounded-lg border border-border/60 bg-background p-2">
@@ -291,7 +309,9 @@ export default function PageProjetsComplets() {
                       <span className="text-[10px] text-muted-foreground">Co-équipier</span>
                     </div>
                   </div>
-                  <Badge variant="outline" className="text-[10px]">Membre 2</Badge>
+                  <Badge variant="outline" className="text-[10px]">
+                    Membre 2
+                  </Badge>
                 </div>
               </div>
             </div>

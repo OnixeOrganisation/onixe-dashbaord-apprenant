@@ -184,7 +184,7 @@ export function useBulletin() {
       maxScore: 20,
       gradeLetter: "A+",
       qualitativeFeedback:
-        "Excellente maîtrise des arbres et graphes. Code propre, typé et bien documenté. Rendu rendu dans les délais impartis.",
+        "Excellente maîtrise des arbres et graphes. Code propre, typé et bien documenté. Rendu dans les délais impartis.",
       formateur: "Dr. Ousmane Sow",
       dateValidation: "15 Juin 2026",
       status: "validé",
@@ -271,22 +271,28 @@ export function useBulletin() {
   ]);
 
   const exportPDF = () => {
-    toast.success("Téléchargement du relevé officiel de compétences (PDF)", {
-      description: "Document certifié Onixe Academy — Signature numérique vérifiée.",
-    });
-    // Trigger browser print or download mock blob
+    const content = [
+      "RELEVE PROVISOIRE DE COMPETENCES & EVALUATIONS",
+      "Apprenant : Aminata Diallo",
+      "Cohorte : Promo Onyx 2026",
+      `Date d'export : ${new Intl.DateTimeFormat("fr-FR").format(new Date())}`,
+      "",
+      ...modulesNotes.map((m) => `- ${m.code} | ${m.name} : ${m.score}/${m.maxScore} (${m.status})`),
+    ].join("\n");
+
+    const file = new Blob([content], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(file);
     const element = document.createElement("a");
-    const file = new Blob(
-      [
-        `RELEVE DE COMPETENCES & EVALUATIONS ONIXE ACADEMY\nApprenant : Aminata Diallo\nCohorte : Promo Onyx 2026\nDate : ${new Date().toLocaleDateString()}\nStatut : Strate 2 Validée avec Mention Très Bien`,
-      ],
-      { type: "text/plain" },
-    );
-    element.href = URL.createObjectURL(file);
+    element.href = url;
     element.download = "Releve_Competences_Aminata_Diallo_Onixe.txt";
     document.body.appendChild(element);
     element.click();
     document.body.removeChild(element);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    toast.success("Relevé exporté (format texte provisoire)", {
+      description: "Utilisez l'impression du navigateur pour enregistrer en PDF tant que l'API PDF n'est pas reliée.",
+    });
   };
 
   return { modulesNotes, competences, exportPDF };
@@ -353,15 +359,50 @@ export function useCalendrier() {
   ]);
 
   const exportICS = () => {
-    const icsContent = `BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Onixe Academy//Planning Cohorte//FR\nCALSCALE:GREGORIAN\nMETHOD:PUBLISH\nBEGIN:VEVENT\nSUMMARY:Planning Promo Onyx 2026\nDESCRIPTION:Calendrier officiel des cours et livrables Onixe Academy\nEND:VEVENT\nEND:VCALENDAR`;
+    const toIcsDate = (iso: string) => {
+      const date = new Date(iso);
+      return date
+        .toISOString()
+        .replace(/[-:]/g, "")
+        .replace(/\.\d{3}Z$/, "Z");
+    };
+    const stamp = toIcsDate(new Date().toISOString());
+    const vevents = events
+      .map((evt) =>
+        [
+          "BEGIN:VEVENT",
+          `UID:${evt.id}@onixe.academy`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART:${toIcsDate(evt.startDate)}`,
+          `DTEND:${toIcsDate(evt.endDate)}`,
+          `SUMMARY:${evt.title}`,
+          `LOCATION:${evt.location}`,
+          `DESCRIPTION:Intervenant: ${evt.instructor} | Cohorte: ${evt.cohort}`,
+          "END:VEVENT",
+        ].join("\r\n"),
+      )
+      .join("\r\n");
+
+    const icsContent = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Onixe Academy//Planning Cohorte//FR",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      vevents,
+      "END:VCALENDAR",
+    ].join("\r\n");
+
     const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    link.href = window.URL.createObjectURL(blob);
+    link.href = url;
     link.setAttribute("download", "Calendrier_Promo_Onyx_2026.ics");
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    toast.success("Calendrier exporté au format .ics");
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast.success(`Calendrier exporté (${events.length} événements) au format .ics`);
   };
 
   return { events, exportICS };

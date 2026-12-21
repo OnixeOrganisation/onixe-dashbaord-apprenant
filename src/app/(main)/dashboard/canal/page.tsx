@@ -1,16 +1,8 @@
 "use client";
 
 import * as React from "react";
-import {
-  Hash,
-  MessageSquare,
-  Paperclip,
-  Send,
-  Smile,
-  Sparkles,
-  User,
-  Users,
-} from "lucide-react";
+
+import { Hash, MessageSquare, Paperclip, Send, Smile, Sparkles, User, Users } from "lucide-react";
 import { toast } from "sonner";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -42,13 +34,18 @@ export default function PageCanal() {
   const [activeChannel, setActiveChannel] = React.useState("general");
   const [inputText, setInputText] = React.useState("");
 
-  const channels = [
+  const [channels, setChannels] = React.useState([
     { id: "general", name: "general-cohorte", desc: "Discussion générale et entraide", unread: 0 },
     { id: "annonces", name: "annonces-officielles", desc: "Informations administratives et pédagogiques", unread: 2 },
     { id: "algo", name: "cours-algorithmique", desc: "Questions sur le cours de Dr. Mamadou Diallo", unread: 0 },
     { id: "web", name: "cours-web-nextjs", desc: "Support technique React & Next.js", unread: 1 },
     { id: "projets", name: "projets-fil-rouge", desc: "Échanges sur les projets de fin de cursus", unread: 0 },
-  ];
+  ]);
+
+  const handleSelectChannel = (channelId: string) => {
+    setActiveChannel(channelId);
+    setChannels((prev) => prev.map((chan) => (chan.id === channelId ? { ...chan, unread: 0 } : chan)));
+  };
 
   const [messages, setMessages] = React.useState<Record<string, Message[]>>({
     general: [
@@ -86,7 +83,8 @@ export default function PageCanal() {
         role: "Direction Pédagogique",
         avatar: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=100",
         timestamp: "Hier à 16:00",
-        content: "Rappel à tous les étudiants de la cohorte : la date limite pour déposer le Jalon 2 de votre Projet Fil Rouge est fixée au 15 Novembre à 23h59.",
+        content:
+          "Rappel à tous les étudiants de la cohorte : la date limite pour déposer le Jalon 2 de votre Projet Fil Rouge est fixée au 15 Novembre à 23h59.",
         isInstructor: true,
       },
     ],
@@ -95,9 +93,10 @@ export default function PageCanal() {
         id: "al1",
         author: "Dr. Mamadou Diallo",
         role: "Enseignant Algorithmique",
-        avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100",
+        avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100",
         timestamp: "Lundi à 14:00",
-        content: "Le corrigé du TP sur les arbres binaires de recherche est disponible dans la section supports du cours.",
+        content:
+          "Le corrigé du TP sur les arbres binaires de recherche est disponible dans la section supports du cours.",
         isInstructor: true,
       },
     ],
@@ -154,9 +153,7 @@ export default function PageCanal() {
       <div className="flex flex-col gap-1 border-b border-border/50 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">
-              Canal de la Cohorte
-            </h1>
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">Canal de la Cohorte</h1>
             <Badge variant="outline" className="text-primary border-primary/30 text-xs">
               {activeCohorte.name}
             </Badge>
@@ -167,8 +164,7 @@ export default function PageCanal() {
         </div>
 
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
-          <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>Connecté en direct</span>
+          <span>Espace de discussion de la cohorte</span>
         </div>
       </div>
 
@@ -181,14 +177,17 @@ export default function PageCanal() {
               <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Canaux Thématiques
               </span>
-              <Badge variant="secondary" className="text-[10px]">{channels.length}</Badge>
+              <Badge variant="secondary" className="text-[10px]">
+                {channels.length}
+              </Badge>
             </div>
 
             <div className="space-y-1">
               {channels.map((chan) => (
                 <button
                   key={chan.id}
-                  onClick={() => setActiveChannel(chan.id)}
+                  type="button"
+                  onClick={() => handleSelectChannel(chan.id)}
                   className={`w-full text-left rounded-lg p-2.5 transition-all text-xs flex items-center justify-between ${
                     activeChannel === chan.id
                       ? "bg-primary text-primary-foreground font-semibold shadow-xs"
@@ -200,9 +199,7 @@ export default function PageCanal() {
                     <span className="truncate">{chan.name}</span>
                   </div>
                   {chan.unread > 0 && activeChannel !== chan.id && (
-                    <Badge className="bg-primary text-primary-foreground text-[10px] px-1.5 py-0">
-                      {chan.unread}
-                    </Badge>
+                    <Badge className="bg-primary text-primary-foreground text-[10px] px-1.5 py-0">{chan.unread}</Badge>
                   )}
                 </button>
               ))}
@@ -236,9 +233,7 @@ export default function PageCanal() {
               {currentMessages.map((msg) => (
                 <div
                   key={msg.id}
-                  className={`flex items-start gap-3 text-xs ${
-                    msg.isSelf ? "flex-row-reverse" : "flex-row"
-                  }`}
+                  className={`flex items-start gap-3 text-xs ${msg.isSelf ? "flex-row-reverse" : "flex-row"}`}
                 >
                   <Avatar className="size-8 rounded-lg shrink-0">
                     <AvatarImage src={msg.avatar} alt={msg.author} />
@@ -251,9 +246,7 @@ export default function PageCanal() {
                     <div className="flex items-center gap-2">
                       <span className="font-semibold text-foreground text-xs">{msg.author}</span>
                       {msg.isInstructor && (
-                        <Badge className="bg-primary/15 text-primary border-0 text-[9px] px-1.5 py-0">
-                          Formateur
-                        </Badge>
+                        <Badge className="bg-primary/15 text-primary border-0 text-[9px] px-1.5 py-0">Formateur</Badge>
                       )}
                       <span className="text-[10px] text-muted-foreground">{msg.timestamp}</span>
                     </div>

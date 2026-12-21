@@ -1,16 +1,8 @@
 "use client";
 
 import * as React from "react";
-import {
-  AlertCircle,
-  CheckCircle2,
-  Code2,
-  Download,
-  ExternalLink,
-  FileText,
-  Play,
-  UploadCloud,
-} from "lucide-react";
+
+import { AlertCircle, CheckCircle2, Code2, Download, ExternalLink, FileText, Play, UploadCloud } from "lucide-react";
 import { toast } from "sonner";
 
 import { Badge } from "@/components/ui/badge";
@@ -67,17 +59,11 @@ export function ClassroomContent({
             variant={isCompleted ? "outline" : "default"}
             onClick={() => {
               setIsCompleted(!isCompleted);
-              toast.success(
-                !isCompleted
-                  ? "Leçon marquée comme terminée !"
-                  : "Leçon marquée comme non terminée."
-              );
+              toast.success(!isCompleted ? "Leçon marquée comme terminée !" : "Leçon marquée comme non terminée.");
             }}
             className="text-xs font-medium"
           >
-            <CheckCircle2
-              className={`mr-1.5 size-4 ${isCompleted ? "text-emerald-500" : ""}`}
-            />
+            <CheckCircle2 className={`mr-1.5 size-4 ${isCompleted ? "text-emerald-500" : ""}`} />
             {isCompleted ? "Leçon terminée" : "Marquer comme terminée"}
           </Button>
         </CardHeader>
@@ -92,14 +78,14 @@ export function ClassroomContent({
               1. Contexte & Objectifs Pédagogiques
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Dans cette session, nous abordons en profondeur les principes fondamentaux de conception
-              et d'implémentation. L'objectif est de structurer vos connaissances théoriques et de les
-              traduire immédiatement par la pratique (Learning by Doing).
+              Dans cette session, nous abordons en profondeur les principes fondamentaux de conception et
+              d'implémentation. L'objectif est de structurer vos connaissances théoriques et de les traduire
+              immédiatement par la pratique (Learning by Doing).
             </p>
             <div className="rounded-lg border-l-4 border-primary bg-primary/5 p-4 text-xs text-muted-foreground">
               <strong className="text-foreground block mb-1">Règle d'or de l'ingénieur :</strong>
-              Toujours privilégier la clarté du code, la robustesse des types et la modularité des
-              composants avant toute optimisation prématurée.
+              Toujours privilégier la clarté du code, la robustesse des types et la modularité des composants avant
+              toute optimisation prématurée.
             </div>
           </section>
 
@@ -109,13 +95,13 @@ export function ClassroomContent({
               2. Exemple Pratique & Syntaxe
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Voici l'extrait de référence étudié lors de la séance. Observez attentivement la
-              gestion des erreurs et le découpage fonctionnel :
+              Voici l'extrait de référence étudié lors de la séance. Observez attentivement la gestion des erreurs et le
+              découpage fonctionnel :
             </p>
             <div className="overflow-x-auto rounded-lg border border-border/80 bg-zinc-950 p-4 font-mono text-xs text-zinc-100">
-              <pre className="text-emerald-400">// Exemple de contrôleur robuste avec validation typée</pre>
+              <pre className="text-emerald-400">{"// Exemple de contrôleur robuste avec validation typée"}</pre>
               <pre className="mt-2 text-zinc-300">
-{`export async function handleRequest(payload: RequestPayload): Promise<ServiceResult> {
+                {`export async function handleRequest(payload: RequestPayload): Promise<ServiceResult> {
   const validated = validateInputSchema(payload);
   if (!validated.success) {
     throw new ValidationError("Paramètres invalides", validated.errors);
@@ -180,17 +166,27 @@ export function ClassroomContent({
                   Les devoirs liés à ce cours se rendent directement ici pour correction par l'enseignant.
                 </p>
               </div>
-              <Badge className={isSubmitted ? "bg-emerald-500/15 text-emerald-600 border-0" : "bg-amber-500/15 text-amber-600 border-0"}>
+              <Badge
+                className={
+                  isSubmitted
+                    ? "bg-emerald-500/15 text-emerald-600 border-0"
+                    : "bg-amber-500/15 text-amber-600 border-0"
+                }
+              >
                 {isSubmitted ? "Devoir Soumis" : "En attente de rendu"}
               </Badge>
             </div>
 
-            <form onSubmit={handleSubmitHomework} className="space-y-3 rounded-xl border border-border/60 bg-muted/20 p-4">
+            <form
+              onSubmit={handleSubmitHomework}
+              className="space-y-3 rounded-xl border border-border/60 bg-muted/20 p-4"
+            >
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-foreground">
+                <label htmlFor="homework-link" className="text-xs font-medium text-foreground">
                   Lien de votre travail (URL GitHub, Google Drive ou Figma)
                 </label>
                 <Input
+                  id="homework-link"
                   placeholder="https://github.com/mon-compte/tp-cours-onixe"
                   value={homeworkLink}
                   onChange={(e) => setHomeworkLink(e.target.value)}
@@ -199,10 +195,11 @@ export function ClassroomContent({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-foreground">
+                <label htmlFor="homework-comment" className="text-xs font-medium text-foreground">
                   Notes ou remarques à l'attention de {instructorName} (optionnel)
                 </label>
                 <Textarea
+                  id="homework-comment"
                   placeholder="Expliquez brièvement votre approche ou signalez les difficultés rencontrées..."
                   value={homeworkComment}
                   onChange={(e) => setHomeworkComment(e.target.value)}

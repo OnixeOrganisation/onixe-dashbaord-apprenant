@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+
 import {
   Building2,
   CheckCircle2,
@@ -55,12 +56,8 @@ export default function PageProfil() {
       <div className="flex flex-col gap-2 border-b border-border/50 pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">
-              Mon Profil Apprenant
-            </h1>
-            <Badge className="bg-primary/10 text-primary border-0 text-xs">
-              Dossier Étudiant Certifié
-            </Badge>
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">Mon Profil Apprenant</h1>
+            <Badge className="bg-primary/10 text-primary border-0 text-xs">Dossier Étudiant Certifié</Badge>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
             Gérez vos informations personnelles, vos coordonnées et votre portfolio d'ingénieur.
@@ -131,20 +128,38 @@ export default function PageProfil() {
               </CardHeader>
               <CardContent className="space-y-3 text-xs">
                 <div className="space-y-1">
-                  <label className="text-[11px] text-muted-foreground">Nom complet</label>
-                  <Input value="Aminata Diallo" readOnly className="h-8 text-xs bg-muted/20" />
+                  <label htmlFor="profile-fullname" className="text-[11px] text-muted-foreground">
+                    Nom complet
+                  </label>
+                  <Input id="profile-fullname" value="Aminata Diallo" readOnly className="h-8 text-xs bg-muted/20" />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] text-muted-foreground">Adresse Email Institutionnelle</label>
-                  <Input value="aminata.diallo@onixe.academy" readOnly className="h-8 text-xs font-mono bg-muted/20" />
+                  <label htmlFor="profile-email" className="text-[11px] text-muted-foreground">
+                    Adresse Email Institutionnelle
+                  </label>
+                  <Input
+                    id="profile-email"
+                    value="aminata.diallo@onixe.academy"
+                    readOnly
+                    className="h-8 text-xs font-mono bg-muted/20"
+                  />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] text-muted-foreground">Numéro de Téléphone</label>
-                  <Input value="+221 77 123 45 67" readOnly className="h-8 text-xs font-mono bg-muted/20" />
+                  <label htmlFor="profile-phone" className="text-[11px] text-muted-foreground">
+                    Numéro de Téléphone
+                  </label>
+                  <Input
+                    id="profile-phone"
+                    value="+221 77 123 45 67"
+                    readOnly
+                    className="h-8 text-xs font-mono bg-muted/20"
+                  />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] text-muted-foreground">Ville & Pays de résidence</label>
-                  <Input value="Dakar, Sénégal" readOnly className="h-8 text-xs bg-muted/20" />
+                  <label htmlFor="profile-location" className="text-[11px] text-muted-foreground">
+                    Ville & Pays de résidence
+                  </label>
+                  <Input id="profile-location" value="Dakar, Sénégal" readOnly className="h-8 text-xs bg-muted/20" />
                 </div>
               </CardContent>
             </Card>
@@ -156,15 +171,21 @@ export default function PageProfil() {
               </CardHeader>
               <CardContent className="space-y-3 text-xs">
                 <div className="rounded-lg border border-border/40 bg-muted/20 p-3 space-y-1">
-                  <span className="text-[10px] uppercase font-semibold text-muted-foreground">Établissement Principal</span>
+                  <span className="text-[10px] uppercase font-semibold text-muted-foreground">
+                    Établissement Principal
+                  </span>
                   <p className="font-semibold text-foreground">{activeEtab.name}</p>
-                  <p className="text-[11px] text-muted-foreground">{activeEtab.city}, {activeEtab.country}</p>
+                  <p className="text-[11px] text-muted-foreground">
+                    {activeEtab.city}, {activeEtab.country}
+                  </p>
                 </div>
 
                 <div className="rounded-lg border border-border/40 bg-muted/20 p-3 space-y-1">
                   <span className="text-[10px] uppercase font-semibold text-muted-foreground">Cohorte Active</span>
                   <p className="font-semibold text-foreground">{activeCohorte.name}</p>
-                  <p className="text-[11px] text-muted-foreground">Période : {activeCohorte.dateDebut} - {activeCohorte.dateFin}</p>
+                  <p className="text-[11px] text-muted-foreground">
+                    Période : {activeCohorte.dateDebut} - {activeCohorte.dateFin}
+                  </p>
                 </div>
               </CardContent>
             </Card>
@@ -187,18 +208,38 @@ export default function PageProfil() {
             </CardHeader>
             <CardContent className="space-y-3 text-xs">
               <div className="space-y-1">
-                <label className="text-[11px] text-muted-foreground">Mot de passe actuel</label>
-                <Input type="password" placeholder="••••••••••••" className="h-8 text-xs" />
+                <label htmlFor="profile-current-password" className="text-[11px] text-muted-foreground">
+                  Mot de passe actuel
+                </label>
+                <Input
+                  id="profile-current-password"
+                  type="password"
+                  placeholder="••••••••••••"
+                  className="h-8 text-xs"
+                />
               </div>
               <div className="space-y-1">
-                <label className="text-[11px] text-muted-foreground">Nouveau mot de passe</label>
-                <Input type="password" placeholder="••••••••••••" className="h-8 text-xs" />
+                <label htmlFor="profile-new-password" className="text-[11px] text-muted-foreground">
+                  Nouveau mot de passe
+                </label>
+                <Input id="profile-new-password" type="password" placeholder="••••••••••••" className="h-8 text-xs" />
               </div>
               <div className="space-y-1">
-                <label className="text-[11px] text-muted-foreground">Confirmer le nouveau mot de passe</label>
-                <Input type="password" placeholder="••••••••••••" className="h-8 text-xs" />
+                <label htmlFor="profile-confirm-password" className="text-[11px] text-muted-foreground">
+                  Confirmer le nouveau mot de passe
+                </label>
+                <Input
+                  id="profile-confirm-password"
+                  type="password"
+                  placeholder="••••••••••••"
+                  className="h-8 text-xs"
+                />
               </div>
-              <Button size="sm" onClick={() => toast.success("Mot de passe mis à jour avec succès !")} className="mt-2 text-xs">
+              <Button
+                size="sm"
+                onClick={() => toast.success("Mot de passe mis à jour avec succès !")}
+                className="mt-2 text-xs"
+              >
                 Mettre à jour le mot de passe
               </Button>
             </CardContent>

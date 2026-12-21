@@ -74,12 +74,11 @@ export default function PageCertificats() {
             <h1 className="text-2xl font-bold tracking-tight text-foreground">
               Attestations & Certificats Académiques
             </h1>
-            <Badge className="bg-primary/10 text-primary border-0 text-xs">
-              Documents Officiels
-            </Badge>
+            <Badge className="bg-primary/10 text-primary border-0 text-xs">Documents Officiels</Badge>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
-            Téléchargez vos attestations, certificats de réussite et diplômes certifiés par <strong>{activeEtab.name}</strong>.
+            Téléchargez vos attestations, certificats de réussite et diplômes certifiés par{" "}
+            <strong>{activeEtab.name}</strong>.
           </p>
         </div>
 
@@ -118,9 +117,7 @@ export default function PageCertificats() {
                 )}
               </div>
 
-              <CardTitle className="mt-2 text-base font-bold text-foreground">
-                {doc.titre}
-              </CardTitle>
+              <CardTitle className="mt-2 text-base font-bold text-foreground">{doc.titre}</CardTitle>
               <CardDescription className="text-xs">
                 {doc.type} • Réf : <span className="font-mono">{doc.reference}</span>
               </CardDescription>
@@ -128,7 +125,9 @@ export default function PageCertificats() {
 
             <CardContent className="space-y-4 pt-0">
               <div className="rounded-lg border border-border/40 bg-muted/20 p-2.5 text-xs text-muted-foreground flex items-center justify-between">
-                <span>Délivré le : <strong className="text-foreground">{doc.dateDelivrance}</strong></span>
+                <span>
+                  Délivré le : <strong className="text-foreground">{doc.dateDelivrance}</strong>
+                </span>
                 <span className="text-[10px]">{doc.taille}</span>
               </div>
 
@@ -140,10 +139,29 @@ export default function PageCertificats() {
                 {doc.statut === "disponible" ? (
                   <Button
                     size="sm"
-                    onClick={() => toast.success(`Téléchargement de : ${doc.titre}`)}
+                    onClick={() => {
+                      const content = [
+                        `DOCUMENT OFFICIEL : ${doc.titre}`,
+                        `Etablissement : ${activeEtab.name}`,
+                        `Cohorte : ${activeCohorte.name}`,
+                        `Type : ${doc.type}`,
+                        `Reference : ${doc.reference}`,
+                        `Date de delivrance : ${doc.dateDelivrance}`,
+                      ].join("\n");
+                      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+                      const url = URL.createObjectURL(blob);
+                      const link = document.createElement("a");
+                      link.href = url;
+                      link.download = `${doc.reference}.txt`;
+                      document.body.appendChild(link);
+                      link.click();
+                      document.body.removeChild(link);
+                      setTimeout(() => URL.revokeObjectURL(url), 1000);
+                      toast.success(`Attestation téléchargée : ${doc.reference}`);
+                    }}
                     className="h-8 px-3 text-xs gap-1.5 font-medium"
                   >
-                    <Download className="size-3.5" /> Télécharger (PDF)
+                    <Download className="size-3.5" /> Télécharger
                   </Button>
                 ) : (
                   <Button size="sm" variant="ghost" disabled className="h-8 px-3 text-xs">
