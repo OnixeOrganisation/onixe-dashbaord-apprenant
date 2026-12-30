@@ -2,8 +2,12 @@ import { type NextRequest, NextResponse } from "next/server";
 
 const SESSION_COOKIE_NAME = "onixe_apprenant_session";
 
+function isSafeRedirect(target: string | null): target is string {
+  return Boolean(target?.startsWith("/dashboard") && !target.startsWith("//"));
+}
+
 export function proxy(req: NextRequest) {
-  const { pathname } = req.nextUrl;
+  const { pathname, search } = req.nextUrl;
   const hasSessionCookie = Boolean(req.cookies.get(SESSION_COOKIE_NAME)?.value);
 
   const isDashboardRoute = pathname.startsWith("/dashboard");
@@ -11,12 +15,14 @@ export function proxy(req: NextRequest) {
 
   if (isDashboardRoute && !hasSessionCookie) {
     const loginUrl = new URL("/auth/v2/login", req.url);
-    loginUrl.searchParams.set("redirect", pathname);
+    loginUrl.searchParams.set("redirect", `${pathname}${search}`);
     return NextResponse.redirect(loginUrl);
   }
 
   if (isAuthRoute && hasSessionCookie) {
-    return NextResponse.redirect(new URL("/dashboard/accueil", req.url));
+    const redirectParam = req.nextUrl.searchParams.get("redirect");
+    const destination = isSafeRedirect(redirectParam) ? redirectParam : "/dashboard/accueil";
+    return NextResponse.redirect(new URL(destination, req.url));
   }
 
   return NextResponse.next();
